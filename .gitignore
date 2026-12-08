@@ -1,0 +1,13 @@
+.DS_Store
+*.bak
+*.tmp
+
+# Local-only wallpapers: kept on this machine, not published.
+backgrounds/2-*.jpg
+backgrounds/3-*.jpg
+backgrounds/4-*.jpg
+backgrounds/5-*.jpg
+backgrounds/2-*.png
+backgrounds/3-*.png
+backgrounds/4-*.png
+backgrounds/5-*.png
