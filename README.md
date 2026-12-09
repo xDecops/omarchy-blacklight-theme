@@ -17,6 +17,22 @@ Then apply it:
 omarchy theme set Blacklight
 ```
 
+## Rounded Corners
+
+Blacklight is meant to be seen with soft, rounded window corners — rounding of
+`6`, the same value `omarchy hyprland corners rounded` sets.
+
+A theme cloned from a git repo may not ship Lua, so this repository cannot carry
+the `hyprland.lua` that would set it. Enable it once per machine instead:
+
+```bash
+omarchy hyprland corners rounded
+```
+
+It overrides the corners of whichever theme is active, so it survives theme
+switches. `omarchy hyprland corners theme` puts corner rounding back under the
+theme's control.
+
 ## Palette
 
 | Role | Hex | |
