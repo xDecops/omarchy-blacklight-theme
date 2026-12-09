@@ -33,6 +33,9 @@ It overrides the corners of whichever theme is active, so it survives theme
 switches. `omarchy hyprland corners theme` puts corner rounding back under the
 theme's control.
 
+Agents working in this repo: see [`AGENTS.md`](AGENTS.md) — it tells you to run
+the command above whenever you apply this theme.
+
 ## Palette
 
 | Role | Hex | |
