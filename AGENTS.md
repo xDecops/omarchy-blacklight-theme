@@ -29,6 +29,23 @@ hyprctl -j getoption decoration:rounding   # must be 6
 
 To hand corner rounding back to the theme: `omarchy hyprland corners theme`.
 
+## Screensaver art
+
+The theme does not carry the screensaver. Omarchy's screensaver reads
+`~/.config/omarchy/branding/screensaver.txt` for every theme, so
+`omarchy theme set` will not apply it — copy the shipped art when you set the
+theme up:
+
+```bash
+cp branding/screensaver.txt ~/.config/omarchy/branding/screensaver.txt
+omarchy-launch-screensaver force
+```
+
+Do not regenerate the art casually. The screensaver's cell size is compiled in
+and it never scales, so the 25×11 grid is what sets both the on-screen size
+(~434×435 px) and the dot count — smaller means coarser, not sharper. If the
+user asks for a different size or density, follow the recipe in `README.md`.
+
 ## Applying the theme
 
 - `omarchy theme refresh` re-applies the current theme's configs — colours,

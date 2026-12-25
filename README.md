@@ -57,6 +57,34 @@ One wallpaper ships with this repo: `backgrounds/1-blacklight-retribution.jpg`
 (1920x1200). Replace it or add your own as `1-name.jpg`, `2-name.jpg`, … and
 re-run `omarchy theme set Blacklight`.
 
+## Screensaver
+
+`branding/screensaver.txt` is the idle screensaver art: the skull as braille
+ASCII, 25×11 cells, about 434×435 px on screen.
+
+Omarchy's screensaver is **not** driven by themes — it reads
+`~/.config/omarchy/branding/screensaver.txt` whatever theme is active, so
+`omarchy theme set` cannot apply this. Copy it once per machine:
+
+```bash
+cp branding/screensaver.txt ~/.config/omarchy/branding/screensaver.txt
+omarchy-launch-screensaver force
+```
+
+Cell size is compiled into the screensaver (there is no font-size setting, and
+it renders at native size rather than scaling), so size and detail are the same
+knob: a smaller grid means fewer dots. To regenerate, transcode the logo
+through a **hard binary alpha mask** — the transcoder reads alpha rather than
+brightness, and a soft grayscale mask collapses the art:
+
+```bash
+omarchy transcode ascii logo.png screensaver.txt --width 25 --height 11 --mode braille
+```
+
+Pass `--width` and `--height` together (width alone is ignored), and keep
+`height ≈ width / 2.285` so the skull stays round: the transcoder assumes 2:1
+characters while real cells measure 2.285:1.
+
 ## Copyright
 
 `backgrounds/1-blacklight-retribution.jpg` is official **Blacklight Retribution**
